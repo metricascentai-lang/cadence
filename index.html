@@ -2723,6 +2723,10 @@ label.chk>span{display:flex;flex-direction:column;gap:2px;min-width:0}
 @media (max-width:1023px){#page .hw-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){#page .hw-wel{flex-wrap:wrap}#page .hw-wt{flex-basis:calc(100% - 54px)}#page .hw-wb{width:100%}#page .hw-wb .btn{flex:1}}
 @media (max-width:700px){#page .hw-facts,#page .hw-checks,#page .hw-flow{grid-template-columns:minmax(0,1fr)}#page .hw .pb{padding:12px 14px 14px}#page .hw-wi{display:none}#page .hw-wt{flex-basis:100%}#page .hw-roles td:first-child{white-space:normal;width:auto}#page#page .hw-roles td{display:block;text-align:left;justify-content:flex-start;padding-top:2px}#page#page .hw-roles td::before{display:none;content:none}}
+
+/* v120: About this prototype as four cards */
+#page .hw-proto-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){#page#page .hw-proto-g{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="app">
   <aside class="rail">
@@ -4654,7 +4658,7 @@ V.help = () => {
   <div class="panel"><div class="ph"><div><h2>How a job moves</h2><div class="muted small">Each step tells the next person, and their to-do list on the dashboard shows it.</div></div></div><div class="pb"><ol class="hw-flow">${flow}</ol></div></div>
   <div class="panel"><div class="ph"><div><h2>What Cadence checks for you</h2></div></div><div class="pb hw-checks"><div class="hw-chk bad"><b>Double booking</b><span>The same engineer on two jobs on the same days, travel days included. Only the ESS Planner or an Admin can accept one, and must write a reason the hub can see.</span></div><div class="hw-chk warn"><b>Too little gap</b><span>Fewer than ${gap != null ? gap : 'the hub\'s minimum'} working days between two jobs${gap != null ? ' (each hub sets its own number in Admin)' : ''}.</span></div><div class="hw-chk warn"><b>Leave clash</b><span>A job that falls on recorded leave or training.</span></div></div></div>
   <div class="panel"><div class="ph"><div><h2>Who does what</h2></div></div><div class="scroll"><table class="dtable hw-roles"><thead><tr><th>Role</th><th>What they do</th></tr></thead><tbody>${HW_ROLES.map(x => `<tr${x[0] === me ? ' class="hw-cur"' : ''}><td><b>${x[1]}</b>${x[0] === me ? ' <span class="pill ok">You</span>' : ''}</td><td>${x[2]}</td></tr>`).join('')}</tbody></table></div></div>
-  <div class="panel hw-proto"><div class="ph"><div><h2>About this prototype</h2></div></div><div class="pb"><ul class="hw-list"><li>All names and projects are made up for the demo.</li><li>Your changes are kept in this browser only. Another browser or computer starts from the demo data${me === 'admin' ? ', and Admin can reset everything' : ''}.</li><li>Emails are listed under Notifications but not really sent.</li><li>Everyone signs in with the same demo password. A live system would add a server, a database, company email and company sign-in.</li></ul></div></div>
+  <div class="panel hw-proto"><div class="ph"><div><h2>About this prototype</h2></div></div><div class="pb hw-facts hw-proto-g"><div><b>Sample data only</b><span>Every engineer, project, customer and site here is fictional, created to show how Cadence works. Any resemblance to real people or jobs is coincidental.</span></div><div><b>Changes stay on this device</b><span>What you add or edit is saved in this browser only. Another browser or computer starts from the same sample data${me === 'admin' ? ', and Admin can reset everything' : ''}.</span></div><div><b>No emails go out</b><span>Messages appear under Notifications so you can see them, but nothing is actually sent.</span></div><div><b>Demo sign-in</b><span>Everyone uses the same demo password. A live system would add a server, a database, company email and company sign-in.</span></div></div></div>
   </div>`;
 };
 const HW_KEY = 'cadence-welcome-seen';
