@@ -3926,7 +3926,7 @@ A.signIn = () => {
   S.role.type = acc.type; if (acc.hub) S.role.hub = acc.hub; if (acc.eng) S.role.eng = acc.eng; S.role.desk = acc.desk || 'ESS'; S.role.uid = acc.uid || null;
   S.auth = true; S.login = null; S.modal = null; S.view = 'dashboard'; S.f = {}; try { history.replaceState(null, '', '#dashboard'); } catch (e) { } try { localStorage.setItem(SIGN_KEY, JSON.stringify(S.role)); } catch (e) { } render(); window.scrollTo(0, 0);
 };
-A.signOut = () => { S.auth = false; S.acct = false; S.login = null; S.modal = null; S.gq = ''; try { localStorage.removeItem(SIGN_KEY); } catch (e) { } render(); window.scrollTo(0, 0); };
+A.signOut = () => { S.auth = false; S.acct = false; S.login = null; S.modal = null; S.gq = ''; try { localStorage.removeItem(SIGN_KEY); } catch (e) { } try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } render(); window.scrollTo(0, 0); };
 function restoreSignIn() { try { const r = JSON.parse(localStorage.getItem(SIGN_KEY) || 'null'); if (r && ROLES[r.type] && hub(r.hub) && eng(r.eng)) { S.role = r; S.auth = true; } } catch (e) { } }
 const meChip = () => {
   const e = ME() === 'engineer' ? eng(S.role.eng) : null, u = e ? null : curUser(), name = e ? e.name : u ? u.name : ROLES[ME()], sub = e ? 'Engineer · ' + homeLabel(e) : u ? ROLES[ME()] : ME() === 'hub' ? hub(S.role.hub).name + ' hub' : ME() === 'travel' ? deskName(S.role.desk) : 'Signed in';
@@ -4684,7 +4684,7 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (V[v] && v !== S.view && S.auth && allowed(v)) { S.view = v; S.modal = null; render(); } });
 D = load(); if (D && !D.leavesDemo && !D.audit.some(x => x.action === 'Import' && !/^Demo data/.test(x.detail || ''))) { addDemoLeaves(D); save(); } if (!D) resetData(); else { coreUp(D); linkMoves(); } autoEscalate();
 restoreSignIn();
-S.start = monthStart(TODAY - 20); if (V[location.hash.slice(1)] && S.auth && allowed(location.hash.slice(1))) S.view = location.hash.slice(1);
+S.start = monthStart(TODAY - 20); if (V[location.hash.slice(1)] && S.auth && allowed(location.hash.slice(1))) S.view = location.hash.slice(1); else if (!S.auth && location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
 render();
 
 </script>
