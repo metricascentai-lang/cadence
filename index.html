@@ -3191,12 +3191,13 @@ V.dashboard = () => {
     const total = teams.reduce((n, x) => n + x[1], 0);
     return total ? `<div class="todo2 wait awt"><b>Open steps</b><span class="tsep" aria-hidden="true"></span><span class="tn">${total}</span><span class="grow awl">${teams.map(x => `<button type="button" class="lnk awc" data-a="go" data-v="${x[2]}">${x[0]} <b>${x[1]}</b></button>`).join('<span class="muted" aria-hidden="true">·</span>')}</span></div>` : `<div class="todo2 ok"><b>Open steps</b><span class="tsep" aria-hidden="true"></span><span class="tdone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>Nothing waiting</span></div>`; })()}` : TRV ? `<div class="kgrid2 kgrid3">${kcardI(k.proj, 'Projects running', 'projects', 'proj')}${kcardI(k.site, 'Engineers on site', 'engineers:busy', 'site')}${kcardI(k.avail, 'Engineers free today', 'engineers:free', 'free')}${kcardI(k.visa, 'Visas in progress', 'travel:visa', 'req')}</div>` : `${kpi6(k)}`}
   ${todo}
-  ${TRV && !shown.length ? '' : attn}
-  ${TRV ? `<div class="cols">${mini('On site now', `${site.length} project${site.length === 1 ? '' : 's'} with engineers on site`, site, 'site')}${mini('Starting next', `${soon.length} project${soon.length === 1 ? '' : 's'} planned or preparing to travel`, soon, 'plan')}</div>` : dashProjects()}`;
+  ${TRV ? `<div class="cols">${mini('On site now', `${site.length} project${site.length === 1 ? '' : 's'} with engineers on site`, site, 'site')}${mini('Starting next', `${soon.length} project${soon.length === 1 ? '' : 's'} planned or preparing to travel`, soon, 'plan')}</div>` : dashProjects()}
+  ${TRV && !shown.length ? '' : attn}`;
 };
 A.attnPage = d => { S.f.dashboard.page = +d.p; render(); };
 A.attnKind = d => { const f = S.f.dashboard = S.f.dashboard || {}; f.kind = f.kind === d.k ? '' : d.k; f.tab = 'all'; f.page = 0; render(); };
-A.attnTab = d => { const f = S.f.dashboard = S.f.dashboard || {}; f.tab = d.t; f.kind = ''; f.page = 0; render(); };
+/* v116 (owner): the dashboard shows the projects first and Needs attention below them, so 'Show my to-dos' scrolls down to it */
+A.attnTab = d => { const f = S.f.dashboard = S.f.dashboard || {}; f.tab = d.t; f.kind = ''; f.page = 0; render(); const el = document.querySelector('.attn2'); if (el && el.getBoundingClientRect().top > innerHeight - 120) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
 A.goProjects = d => { S.f.projects = { status: d.s === 'plan' ? 'open' : d.s }; A.go({ v: 'projects' }); };
 
 V.projects = () => {
