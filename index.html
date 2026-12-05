@@ -2723,6 +2723,57 @@ label.chk>span{display:flex;flex-direction:column;gap:2px;min-width:0}
 @media (max-width:1023px){#page .hw-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){#page .hw-wel{flex-wrap:wrap}#page .hw-wt{flex-basis:calc(100% - 54px)}#page .hw-wb{width:100%}#page .hw-wb .btn{flex:1}}
 @media (max-width:700px){#page .hw-facts,#page .hw-checks,#page .hw-flow{grid-template-columns:minmax(0,1fr)}#page .hw .pb{padding:12px 14px 14px}#page .hw-wi{display:none}#page .hw-wt{flex-basis:100%}#page .hw-roles td:first-child{white-space:normal;width:auto}#page#page .hw-roles td{display:block;text-align:left;justify-content:flex-start;padding-top:2px}#page#page .hw-roles td::before{display:none;content:none}}
+
+/* v124: calendar control row - identical in Months and Weeks */
+#page#page#page .calbar>.ph.cal{border-bottom:0;padding-bottom:10px}
+#page#page#page .cal-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 18px 14px}
+#page#page#page .cal-ctl .seg{flex:none}
+#page#page#page .cal-ctl .cal-range{width:136px;min-width:136px;flex:none;height:var(--ctl,40px);min-height:var(--ctl,40px);border-radius:9px;padding-inline:12px;font-size:15px}
+#page#page#page .cal-ctl .wk-nav{flex:none}
+#page#page#page .cal-ctl .cal-span{font-size:15px;margin-left:auto;white-space:nowrap}
+@media (max-width:700px){#page#page#page .cal-ctl{padding:0 12px 12px;gap:10px}
+#page#page#page .cal-ctl .cal-range{flex:1 1 120px;width:auto;min-width:0}
+#page#page#page .cal-ctl .wk-nav{width:100%}#page#page#page .cal-ctl .wk-nav .btn{flex:1 1 0}
+#page#page#page .cal-ctl .cal-span{margin-left:0;width:100%}}
+
+/* v124: calm colours - normal work in soft tints, only warnings (double booking red, short gap amber) stand out */
+:root{--b-plan:#DCE5D6;--b-travel:#D2DBE6;--b-site:#AFCDB8;--b-done:#DAD6CC;--b-leave:#B59B57;--b-train:#DDD4E7;--b-bench:#EEE8D4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b-plan:#33402F;--b-travel:#2F3A4A;--b-site:#3F6A4D;--b-done:#3A3D38;--b-leave:#8A7642;--b-train:#463D52;--b-bench:#3B3A30}}
+:root[data-theme="dark"]{--b-plan:#33402F;--b-travel:#2F3A4A;--b-site:#3F6A4D;--b-done:#3A3D38;--b-leave:#8A7642;--b-train:#463D52;--b-bench:#3B3A30}
+.bar.site,.bar.travel,.bar.training,.bar.plan,.bar.done,.bar.bench{color:var(--bar-fg-dark)}
+.tl-lane .bar.leave span,.tl-lane .bar.bench span,.tl-lane .bar.plan span,.tl-lane .bar.done span{opacity:1}
+.bar.bar.clash{background:var(--bad);box-shadow:inset 0 0 0 2px var(--bad);color:#fff}
+.bar.bar.gap{background:var(--warn-soft);box-shadow:inset 0 0 0 2px var(--warn);color:var(--fg)}
+.bar.bar.free{border-color:color-mix(in srgb,var(--muted) 45%,transparent);color:var(--muted)}
+.tl-today{background:var(--accent);opacity:.55}
+.wsite{background:var(--b-site);color:var(--bar-fg-dark)}
+.wplan{background:var(--b-plan);color:var(--bar-fg-dark)}
+.av,.av.a,.av.c,.av.e,.av.p{background:var(--accent-soft);color:var(--accent)}
+#page#page#page :is(.pill,.itag,.count).warn:not(.gapw){background:var(--surface2);color:var(--fg);border-color:var(--line)}
+#page#page#page :is(.pill,.itag).warn.gapw{background:var(--warn-soft);color:var(--warn)}
+#page#page#page .itag.late,#page#page#page .pill.kp.late{background:var(--surface2);color:var(--fg)}
+.rail.rail.rail .nav .count.warn{background:rgba(255,255,255,.18);color:#fff}
+#page#page#page .todo2.wait{background:var(--surface);border-color:var(--line)}
+#page#page#page .todo2 .tn{background:var(--accent-soft);color:var(--accent)}
+#page#page#page .awc b{color:var(--fg)}
+#page#page#page .dc.over .dcst{color:var(--fg)}
+#page#page#page .dc.over .dcbar{background:color-mix(in srgb,var(--ok) 18%,var(--surface))}
+#page#page#page .dc.over .dcbar i{background:color-mix(in srgb,var(--muted) 70%,transparent)}
+#page#page#page .gfree,#page#page#page .gbt2 .gfree,#page#page#page .gbt2 .gfree.none{background:var(--surface2);color:var(--fg)}
+#page#page#page .wf2.eng{color:var(--fg)}
+#page .hw-wel{background:var(--surface);border:1px solid var(--line);box-shadow:inset 4px 0 0 var(--accent)}
+
+/* v124: Your next step */
+#page#page#page .next1{display:flex;align-items:center;gap:16px;padding:14px 18px;margin-bottom:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:inset 4px 0 0 var(--accent)}
+#page#page#page .next1-k{flex:none;font-size:var(--t-label,12px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+#page#page#page .next1-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+#page#page#page .next1-t b{font-size:16px;font-weight:600}
+#page#page#page .next1-a{flex:none;display:flex;align-items:center;gap:14px}
+#page#page#page .next1.done{box-shadow:inset 4px 0 0 var(--line)}
+#page#page#page .next1.done .next1-k{color:var(--muted)}
+@media (max-width:700px){#page#page#page .next1{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px}
+#page#page#page .next1-a{justify-content:space-between}#page#page#page .next1-a .btn{flex:1 1 auto}}
+#page#page#page .wfree,:root #page#page#page .wfree{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--muted) 40%,transparent);color:var(--muted)}
 </style>
 <div class="app">
   <aside class="rail">
@@ -3142,8 +3193,8 @@ V.dashboard = () => {
   /* owner, 1 Dec (second mockup): the issue reads as one tag, e.g. "Double booking · 13–18 Jan 2027" */
   const lateTag = o => /^End date/.test(o.text) ? ['Job still open', 'Ended ' + fmtS(o.a.e).replace(/^0/, '')] : /^Start date/.test(o.text) ? ['Start date passed', 'Was due ' + fmtS(o.a.s)] : /reschedule/i.test(o.text) ? ['Flight change waiting', 'Leaves ' + fmtS(o.a.s)] : ['Visa not ready', 'Leaves ' + fmtS(o.a.s)];
   const all = reds.map(c => ({ kind: 'red', cls: 'bad', id: c.a.k === 'a' ? c.a.id : c.b.id, who: eng(c.eng).name, what: `${name(c.a)} / ${name(c.b)}`, tag: c.dup ? 'Entered twice' : c.a.k === 'l' || c.b.k === 'l' ? 'Booked during leave' : 'Double booking', when: span(Math.max(c.a.s, c.b.s), Math.min(c.a.e, c.b.e)), tip: '' }))
-    .concat(late.map(o => { const t = lateTag(o); return { kind: 'late', cls: 'warn', id: o.a.id, who: eng(o.a.eng).name, what: proj(o.a.proj).code, tag: t[0], when: t[1], tip: o.text }; }))
-    .concat(ambers.map(c => ({ kind: 'gap', cls: 'warn', id: c.b.id, who: eng(c.eng).name, what: `${c.a ? name(c.a) : '—'} / ${name(c.b)}`, tag: 'Short gap', when: `${plural(c.gap, 'free day')}, ${plural(c.need, 'day')} asked`, tip: `${hub(c.b.hub).name} asks for ${plural(c.need, 'free day')}` })));
+    .concat(late.map(o => { const t = lateTag(o); return { kind: 'late', cls: 'late', id: o.a.id, who: eng(o.a.eng).name, what: proj(o.a.proj).code, tag: t[0], when: t[1], tip: o.text }; }))
+    .concat(ambers.map(c => ({ kind: 'gap', cls: 'warn gapw', id: c.b.id, who: eng(c.eng).name, what: `${c.a ? name(c.a) : '—'} / ${name(c.b)}`, tag: 'Short gap', when: `${plural(c.gap, 'free day')}, ${plural(c.need, 'day')} asked`, tip: `${hub(c.b.hub).name} asks for ${plural(c.need, 'free day')}` })));
   /* an engineer and the travel desk see only their own tasks, not company-wide issues (as before) */
   const admin = ME() === 'admin', own = ME() === 'engineer' || ME() === 'travel', mine = admin ? [] : todoFor(ME(), S.role.hub, S.role.eng);
   if (own) all.length = 0;
@@ -3159,7 +3210,7 @@ V.dashboard = () => {
   const kpill = (kk, n, cls, label) => n ? `<button type="button" class="pill kp ${cls}${kind === kk && tab === 'all' ? ' on' : ''}" data-a="attnKind" data-k="${kk}" aria-pressed="${kind === kk && tab === 'all'}" title="Show only these ${n}">${n} ${label}</button>` : '';
   const tabBtn = (t, label, n) => `<button type="button" data-a="attnTab" data-t="${t}" aria-pressed="${tab === t}">${label} <span class="count">${n}</span></button>`;
   const row = r => `<tr class="click" data-a="${r.a || 'openA'}" data-id="${r.id}"${r.tabk ? ` data-tab="${r.tabk}"` : ''}${r.tip ? ` title="${esc(r.tip)}"` : ''}><td data-l="${HEAD[0]}"><b>${esc(r.who)}</b></td><td data-l="${HEAD[1]}">${esc(r.what)}</td><td data-l="${HEAD[2]}">${r.kind === 'task' ? (r.when ? `<span class="itag">${esc(r.when)}</span>` : '') : `<span class="itag ${r.cls}">${esc(r.tag)}${r.when ? ' · ' + esc(r.when) : ''}</span>`}</td><td class="right"><span class="btn sm dact2">${r.kind === 'task' ? 'Open' : 'Review'}</span></td></tr>`;
-  const attn = `<div class="panel attn2"><div class="ph"><h2>${own ? 'Your tasks' : tab === 'mine' ? 'Your to-dos' : 'Needs attention'}</h2><div class="row small">${kpill('red', reds.length, 'bad', reds.length === 1 ? 'double booking' : 'double bookings')}${kpill('late', late.length, 'warn', 'running late')}${kpill('gap', ambers.length, 'warn', ambers.length === 1 ? 'short gap' : 'short gaps')}</div></div>
+  const attn = `<div class="panel attn2"><div class="ph"><h2>${own ? 'Your tasks' : tab === 'mine' ? 'Your to-dos' : 'Needs attention'}</h2><div class="row small">${kpill('red', reds.length, 'bad', reds.length === 1 ? 'double booking' : 'double bookings')}${kpill('late', late.length, 'late', 'running late')}${kpill('gap', ambers.length, 'warn gapw', ambers.length === 1 ? 'short gap' : 'short gaps')}</div></div>
     ${!admin && !own && tab === 'mine' ? `<div class="atabs"><span class="muted small">Showing your ${plural(mine.length, 'to-do')}</span><button type="button" class="lnk kall" data-a="attnTab" data-t="all">Back to all ${all.length} issues</button></div>` : kind && tab === 'all' ? `<div class="atabs"><span class="muted small">Showing ${rows.length} of ${all.length}</span><button type="button" class="lnk kall" data-a="attnKind" data-k="">Show all ${all.length}</button></div>` : ''}
     ${shown.length ? `<div class="scroll"><table class="dtable atbl"><thead><tr><th>${HEAD[0]}</th><th>${HEAD[1]}</th><th>${HEAD[2]}</th><th class="right"><span class="sr-only">Action</span></th></tr></thead><tbody>${shown.map(row).join('')}</tbody></table></div>` : `<div class="empty">${tab === 'mine' ? 'Nothing is waiting for you right now.' : 'Nothing needs attention. No double bookings and no late steps.'}</div>`}
     ${pages > 1 ? `<div class="pager"><span class="muted small">${page * PER + 1}–${Math.min(rows.length, page * PER + PER)} of ${rows.length}</span><button class="btn sm" data-a="attnPage" data-p="${page - 1}"${page ? '' : ' disabled'}>Previous</button><button class="btn sm" data-a="attnPage" data-p="${page + 1}"${page < pages - 1 ? '' : ' disabled'}>Next</button></div>` : ''}</div>`;
@@ -3170,7 +3221,12 @@ V.dashboard = () => {
   const KI2 = Object.assign({}, KI, { proj: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', free: '<circle cx="10" cy="8" r="3.4"/><path d="M3.5 19.5c.7-3.4 3.3-5.3 6.5-5.3 1.3 0 2.5.3 3.5.9"/><path d="m15 18 2 2 4-4.5"/>' });
   const kcardI = (n, label, v, ic) => `<button class="kc3" data-a="go" data-v="${v}"><span class="kic">${SVG(KI2[ic])}</span><span class="ktxt"><b>${n}</b><span>${label}</span></span><i class="kgo" aria-hidden="true">›</i></button>`;
   const kcard = (n, label, v) => `<button class="kc2" data-a="go" data-v="${v}"><b>${n}</b><span>${label}</span></button>`;
-  const todo = TRV ? `<div class="todo2 ${mine.length ? 'wait' : 'ok'} todo3">${mine.length ? `<span class="tn">${mine.length}</span>` : '<span class="tdone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg></span>'}<span class="tsep" aria-hidden="true"></span><b>Your to-do list</b><span class="grow muted">${mine.length ? plural(mine.length, 'task') + ' waiting for you, listed below.' : 'No tasks waiting for you.'}</span></div>` : admin || own ? '' : mine.length ? `<div class="todo2 wait"><b>Your to-dos</b><span class="tsep" aria-hidden="true"></span><span class="tn">${mine.length}</span><span class="grow">${esc(mine[0].text)}${mine.length > 1 ? ` <span class="muted">and ${mine.length - 1} more</span>` : ''}</span><button type="button" class="btn sm" data-a="attnTab" data-t="${tab === 'mine' ? 'all' : 'mine'}">${tab === 'mine' ? 'Show all issues' : 'Show my to-dos'}</button></div>` : `<div class="todo2 ok"><b>Your to-dos</b><span class="tsep" aria-hidden="true"></span><span class="tdone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>All done</span></div>`;
+  /* v124 (mentor: make the key action obvious): the first task is one line with one green button that does it */
+  let nx = admin ? null : mine[0]; const NXIDLE = {'hub': 'When you need engineers from ESS, use Raise ESS request at the top.', 'ess': 'New ESS requests from the hubs will appear here.', 'travel': 'New trips appear here when a hub confirms engineers.', 'engineer': 'Your next job and trip will appear here.'};
+  const nxLbl = nx ? String(nx.tag || 'Open').replace(/^Overdue:\s*/i, '').replace(/^./, c => c.toUpperCase()) : '';
+  if (nx && ME() === 'travel') { nx = Object.assign({}, nx, { text: nx.tag + ': ' + nx.text }); }
+  const todo = admin ? '' : nx ? `<div class="next1"><span class="next1-k">Your next step</span><div class="next1-t"><b>${esc(nx.text)}</b>${nx.sub ? `<span class="muted small">${esc(nx.sub)}</span>` : ''}</div><div class="next1-a"><button class="btn pri" data-a="${nx.a || 'openA'}" data-id="${nx.id}"${nx.tab ? ` data-tab="${nx.tab}"` : ''}>${esc(ME() === 'travel' ? 'Open the trip' : nxLbl)}</button>${mine.length > 1 ? (own ? `<span class="muted small nowrap">${mine.length - 1} more below</span>` : `<button type="button" class="lnk" data-a="attnTab" data-t="${tab === 'mine' ? 'all' : 'mine'}">${tab === 'mine' ? 'Show all issues' : 'See all ' + mine.length}</button>`) : ''}</div></div>`
+    : `<div class="next1 done"><span class="next1-k">Your next step</span><div class="next1-t"><b>Nothing is waiting for you.</b><span class="muted small">${NXIDLE[ME()] || ''}</span></div></div>`;
   const lines = projectLines('dashboard'), site = lines.filter(x => x.stage === 'site'), soon = lines.filter(x => (x.stage === 'travel' || x.stage === 'plan') && x.s > TODAY).sort((a, b) => a.s - b.s);
   const mini = (title, sub, list, st) => `<div class="panel mini2 mini3${TRV ? ' mini4' : ''}"><div class="ph"><span class="w2ic">${ico(st === 'site' ? 'engineers' : 'calendar')}</span><div class="grow"><h2>${title}</h2><div class="muted small">${sub}</div></div><button class="btn sm" data-a="goProjects" data-s="${st}">See all</button></div>${list.slice(0, 5).map(x => {
     const es = [...new Set(x.as.map(a => a.eng))].map(eng), over = st === 'site' && x.e < TODAY, left = x.e - TODAY;
@@ -3182,14 +3238,14 @@ V.dashboard = () => {
     return `<button class="m3row${over ? ' over' : ''}" data-a="openP" data-id="${x.p.id}" title="${esc(es.map(e => e.name).join(', '))}"><b class="m3p">${esc(x.p.code)}</b><span class="m3n">${plural(es.length, 'engineer')}</span><span class="m3w">${when}</span></button>`;
   }).join('') || '<div class="empty">None.</div>'}</div>`;
   const scope = ME() === 'hub' ? esc(hub(S.role.hub).name) + ' hub' : ME() === 'engineer' ? 'Your own jobs' : 'All hubs and ESS';
-  return `<div class="head"><div><h1>Dashboard</h1><p>${TRV ? 'Today across all hubs and ESS.' : scope + ' · ' + fmt(TODAY).replace(/^0/, '')}</p></div><div class="row">${can.raise() ? '<button class="btn" data-a="newReq">Raise ESS request</button>' : ''}${can.assign() ? '<button class="btn pri" data-a="newAsg">New assignment</button>' : ''}</div></div>
+  return `<div class="head"><div><h1>Dashboard</h1><p>${TRV ? 'Today across all hubs and ESS.' : scope + ' · ' + fmt(TODAY).replace(/^0/, '')}</p></div><div class="row">${can.raise() ? `<button class="btn${!nx && !can.assign() ? ' pri' : ''}" data-a="newReq">Raise ESS request</button>` : ''}${can.assign() ? `<button class="btn${nx ? '' : ' pri'}" data-a="newAsg">New assignment</button>` : ''}</div></div>
+  ${todo}
   ${admin ? `${kpi6(k)}${(() => {
     /* owner, 1 Dec: admin uses the same number cards as every role; who the open steps wait on is one line under them */
     const hubN = D.hubs.filter(h => !h.pool).reduce((n, h) => n + todoFor('hub', h.id).length, 0), engN = D.engineers.reduce((n, e) => n + todoFor('engineer', null, e.id).length, 0);
     const teams = [['ESS planners', todoFor('ess').length, 'requests'], ['Hub managers', hubN, 'requests'], ['Engineers', engN, 'assignments'], ['Travel desks', todoFor('travel').length, 'travel']].filter(x => x[1]);
     const total = teams.reduce((n, x) => n + x[1], 0);
     return total ? `<div class="todo2 wait awt"><b>Open steps</b><span class="tsep" aria-hidden="true"></span><span class="tn">${total}</span><span class="grow awl">${teams.map(x => `<button type="button" class="lnk awc" data-a="go" data-v="${x[2]}">${x[0]} <b>${x[1]}</b></button>`).join('<span class="muted" aria-hidden="true">·</span>')}</span></div>` : `<div class="todo2 ok"><b>Open steps</b><span class="tsep" aria-hidden="true"></span><span class="tdone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>Nothing waiting</span></div>`; })()}` : TRV ? `<div class="kgrid2 kgrid3">${kcardI(k.proj, 'Projects running', 'projects', 'proj')}${kcardI(k.site, 'Engineers on site', 'engineers:busy', 'site')}${kcardI(k.avail, 'Engineers free today', 'engineers:free', 'free')}${kcardI(k.visa, 'Visas in progress', 'travel:visa', 'req')}</div>` : `${kpi6(k)}`}
-  ${todo}
   ${TRV ? `<div class="cols">${mini('On site now', `${site.length} project${site.length === 1 ? '' : 's'} with engineers on site`, site, 'site')}${mini('Starting next', `${soon.length} project${soon.length === 1 ? '' : 's'} planned or preparing to travel`, soon, 'plan')}</div>` : dashProjects()}
   ${TRV && !shown.length ? '' : attn}`;
 };
@@ -3219,7 +3275,7 @@ M.proj = () => {
   const byType = TYPES.map(t => [t, new Set(open.filter(a => eng(a.eng).type === t).map(a => a.eng)).size]).filter(x => x[1]);
   return mHead(`<span class="mono">${esc(p.code)}</span>`, `${esc(hub(p.hub).name)} hub${[p.customer, p.site, p.country].filter(Boolean).length ? ' · ' + [p.customer, p.site, p.country].filter(Boolean).map(esc).join(', ') : ' · customer and site not entered yet'}`) + `<div class="mb">
   <div class="kpis"><div class="kpi flat"><b>${stage ? `<span class="pill ${stage}" style="font-size:15px">${PHASE_LABEL[stage]}</span>` : '–'}</b><span>Status</span></div><div class="kpi flat"><b>${open.length}</b><span>Engineers now or planned${byType.length ? ': ' + byType.map(x => x[1] + ' ' + x[0].toLowerCase()).join(', ') : ''}</span></div><div class="kpi flat"><b>${people}</b><span>Engineers in total</span></div><div class="kpi flat"><b>${days}</b><span>Engineer-days in total</span></div></div>
-  ${projTimeline(as)}<div><h3 style="margin-bottom:6px">Engineers on this project</h3><div class="scroll"><table><thead><tr><th>Engineer</th><th>From</th><th>Dates</th><th>Status</th><th>Check</th></tr></thead><tbody>${as.map(a => { const e = eng(a.eng), c = CL.byA[a.id]; return `<tr class="click" data-a="openA" data-id="${a.id}"><td>${esc(e.name)} ${typeTag(e.type)}</td><td class="small">${a.source === 'ESS' ? 'ESS' + (a.reqId ? ' · ' + a.reqId : '') : 'Own hub'}</td><td class="nowrap">${dcell(a.s, a.e)}</td><td>${active(a) ? pill(a) : '<span class="pill">Cancelled</span>'}</td><td>${c ? `<span class="pill ${c.level === 'amber' ? 'warn' : 'bad'}">${c.level === 'red' ? 'Booked twice' : c.level === 'amber' ? 'Too little gap' : 'Overridden'}</span>` : '<span class="muted small">Clear</span>'}</td></tr>`; }).join('') || '<tr><td colspan="5" class="empty">No engineers assigned yet.</td></tr>'}</tbody></table></div></div>
+  ${projTimeline(as)}<div><h3 style="margin-bottom:6px">Engineers on this project</h3><div class="scroll"><table><thead><tr><th>Engineer</th><th>From</th><th>Dates</th><th>Status</th><th>Check</th></tr></thead><tbody>${as.map(a => { const e = eng(a.eng), c = CL.byA[a.id]; return `<tr class="click" data-a="openA" data-id="${a.id}"><td>${esc(e.name)} ${typeTag(e.type)}</td><td class="small">${a.source === 'ESS' ? 'ESS' + (a.reqId ? ' · ' + a.reqId : '') : 'Own hub'}</td><td class="nowrap">${dcell(a.s, a.e)}</td><td>${active(a) ? pill(a) : '<span class="pill">Cancelled</span>'}</td><td>${c ? `<span class="pill ${c.level === 'amber' ? 'warn gapw' : 'bad'}">${c.level === 'red' ? 'Booked twice' : c.level === 'amber' ? 'Too little gap' : 'Overridden'}</span>` : '<span class="muted small">Clear</span>'}</td></tr>`; }).join('') || '<tr><td colspan="5" class="empty">No engineers assigned yet.</td></tr>'}</tbody></table></div></div>
   ${reqs.length ? `<div><h3 style="margin-bottom:6px">ESS requests for this project</h3>${reqs.map(r => `<button class="arow" style="border:1px solid var(--line);border-radius:8px" data-a="openReq" data-id="${r.id}"><b class="mono">${r.id}</b><span class="grow muted">${esc(needsText(r))} · ${fmtS(r.s)} – ${fmt(r.e)}</span>${reqPill(r)}</button>`).join('')}</div>` : ''}</div>
   <footer>${canProj(p) ? `<button class="btn" data-a="editProj" data-id="${p.id}">Edit details</button>` : ''}${can.raise() && (ME() !== 'hub' || p.hub === S.role.hub) ? `<button class="btn" data-a="reqFor" data-id="${p.id}">Raise ESS request for this project</button>` : ''}${can.assign() && (ME() !== 'hub' || p.hub === S.role.hub) ? `<button class="btn pri" data-a="asgFor" data-id="${p.id}">Assign an engineer</button>` : ''}<button class="btn" data-a="close">Back</button></footer>`;
 };
@@ -3505,7 +3561,7 @@ const fbtn = (view, keys) => { const n = keys.filter(k => F(view, k, '')).length
 const fpanel = (view, html) => F(view, 'more', false) ? `<div class="pb filters" style="border-bottom:1px solid var(--line)">${html}</div>` : '';
 const who = e => `<span class="whoc"><i class="av ${e.type[0].toLowerCase()}">${e.type[0]}</i><span><b>${esc(e.name)}</b><span class="muted small">${esc(e.type)}</span></span></span>`;
 const two = (a, b) => `${a}<div class="muted small">${b}</div>`;
-const problem = c => c ? `<span class="pill ${c.level === 'amber' ? 'warn' : 'bad'}">${c.level === 'red' ? 'Booked twice' : c.level === 'amber' ? 'Too little gap' : 'Clash overridden'}</span>` : '';
+const problem = c => c ? `<span class="pill ${c.level === 'amber' ? 'warn gapw' : 'bad'}">${c.level === 'red' ? 'Booked twice' : c.level === 'amber' ? 'Too little gap' : 'Clash overridden'}</span>` : '';
 
 /* ---------- engineer calendar ---------- */
 V.calendar = () => {
@@ -3661,6 +3717,10 @@ V.engineers = () => {
   const rows = base.filter(x => tab === 'all' || x.now.k === tab).sort((a, b) => (range ? a.chk.red.length - b.chk.red.length : 0) || a.e.name.localeCompare(b.e.name)), pg = paged('engineers', rows, 12);
   const freeN = range ? base.filter(x => !x.chk.red.length).length : 0, any = f('type') || f('home') || f('from') || f('to');
   const sub = t => t ? `<div class="muted small">${t}</div>` : '';
+  /* v124 (mentor: "Engineers on job needs more polish"): the On a job tab shows where, how far through and when free again; Skills only when someone has skills */
+  const busyV = tab === 'busy' && !range, skillCol = range || base.some(x => x.e.skills.length);
+  const busyRow = (e, now) => { const a = now.a, pj = proj(a.proj), n = nextJob(e), loc = [pj.country, pj.site].filter(Boolean).map(esc).join(' · ');
+    return `<tr class="click" data-a="openE" data-id="${e.id}"><td>${who(e)}</td><td><b class="mono">${esc(pj.code)}</b>${sub(loc || esc(hub(a.hub).name) + ' hub')}</td><td>${dcell(a.s, a.e)}</td><td><b>${fmtS(a.e + 1).replace(/^0/, '')}</b>${sub(n ? 'Next: ' + esc(proj(n.proj).code) + ' from ' + fmtS(n.s).replace(/^0/, '') : 'No next job yet')}</td></tr>`; };
   /* owner, 1 Dec (mockup): status pills with an icon, the place and end date under "On a job", empty dates read "Select date" */
   const EI = { free: '<path d="M5 12.5 10 17.5 19 7.5"/>', busy: '<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/>', away: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' };
   const npill = now => EI[now.k] ? `<span class="epill ${now.k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${now.k === 'free' ? 2.6 : 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EI[now.k]}</svg>${now.k === 'free' ? 'Free' : now.k === 'busy' ? 'On a job' : 'Away'}</span>` : now.pill;
@@ -3669,7 +3729,7 @@ V.engineers = () => {
   <div class="finder"><div class="fh"><b>Find engineers for your dates</b>${any ? '<button class="btn sm" data-a="engClear">Clear</button>' : ''}</div><div class="ff">${fsel('engineers', 'type', 'Discipline', typeOpts(f('type')).replace('All types', 'Any discipline'))}${fsel('engineers', 'home', 'Based at', homeOpts(f('home')).replace('All homes', 'Any hub or ESS'))}${dinp('from', 'Available from')}${dinp('to', 'Available through')}</div></div>
   ${range ? `<div class="note ${freeN ? 'ok' : 'bad'}"><b>${freeN} of ${base.length}</b> ${f('type') ? esc(f('type').toLowerCase()) + ' ' : ''}engineer${base.length === 1 ? '' : 's'} ${freeN === 1 ? 'is' : 'are'} free from ${fmtS(from)} to ${fmt(to)}.</div>` : ''}
   <div class="panel"><div class="ph">${ptabs('engineers', 'tab', tab, [['all', 'Everyone', cnt.all], ['free', 'Free today', cnt.free], ['busy', 'On a job', cnt.busy], ['away', 'Away', cnt.away]])}${srch('engineers', 'Search name or skill')}</div>
-  <div class="scroll"><table class="dtable etable"><thead><tr><th>Engineer</th><th>Based at</th><th>Current status</th><th>Next assignment</th><th>${range ? fmtS(from) + ' – ' + fmtS(to) : 'Skills'}</th></tr></thead><tbody>${pg.rows.map(({ e, now, chk }) => { const n = nextJob(e); return `<tr class="click" data-a="openE" data-id="${e.id}"><td>${who(e)}</td><td>${e.home === 'ESS' ? 'ESS' + sub(team(e.team) ? esc(team(e.team).name) : 'Pool') : esc(hub(e.home).name) + ' hub' + sub(esc(hub(e.home).office))}</td><td>${npill(now)}${sub(esc((now.sub || '').replace(/ · until /, ' · Ends ')))}</td><td>${n ? `<b class="mono">${esc(proj(n.proj).code)}</b>${sub('Starts ' + fmtS(n.s))}` : '<span class="muted">Nothing planned</span>'}</td><td>${range ? (chk.red.length ? `<span class="pill bad">Booked</span>${sub(esc(describe(chk.red[0])))}` : '<span class="pill ok">Free</span>') : `<div class="chips">${e.skills.map(s => `<span class="tag">${esc(s)}</span>`).join('') || '<span class="muted">Not recorded</span>'}</div>`}</td></tr>`; }).join('') || '<tr><td colspan="5" class="empty">Nobody matches. Try another tab or clear the search.</td></tr>'}</tbody></table></div>${pg.html}</div>`;
+  <div class="scroll"><table class="dtable etable"><thead><tr>${busyV ? '<th>Engineer</th><th>Project and site</th><th>Time on site</th><th>Free again</th>' : `<th>Engineer</th><th>Based at</th><th>Current status</th><th>Next assignment</th>${skillCol ? `<th>${range ? fmtS(from) + ' – ' + fmtS(to) : 'Skills'}</th>` : ''}`}</tr></thead><tbody>${pg.rows.map(({ e, now, chk }) => { if (busyV) return busyRow(e, now); const n = nextJob(e); return `<tr class="click" data-a="openE" data-id="${e.id}"><td>${who(e)}</td><td>${e.home === 'ESS' ? 'ESS' + sub(team(e.team) ? esc(team(e.team).name) : 'Pool') : esc(hub(e.home).name) + ' hub' + sub(esc(hub(e.home).office))}</td><td>${npill(now)}${sub(esc((now.sub || '').replace(/ · until /, ' · Ends ')))}</td><td>${n ? `<b class="mono">${esc(proj(n.proj).code)}</b>${sub('Starts ' + fmtS(n.s))}` : '<span class="muted">Nothing planned</span>'}</td>${skillCol ? `<td>${range ? (chk.red.length ? `<span class="pill bad">Booked</span>${sub(esc(describe(chk.red[0])))}` : '<span class="pill ok">Free</span>') : `<div class="chips">${e.skills.map(s => `<span class="tag">${esc(s)}</span>`).join('') || '<span class="muted">Not recorded</span>'}</div>`}</td>` : ''}</tr>`; }).join('') || '<tr><td colspan="5" class="empty">Nobody matches. Try another tab or clear the search.</td></tr>'}</tbody></table></div>${pg.html}</div>`;
 };
 A.engClear = () => { ['type', 'home', 'from', 'to'].forEach(k => delete S.f.engineers[k]); S.f.engineers.page = 0; render(); };
 A.openE = d => { S.gq = ''; S.modal = { type: 'eng', id: d.id, data: {} }; render(); };
@@ -4377,17 +4437,22 @@ V.calendar = () => {
   if (S.wk == null) { S.wk = monOf(TODAY); S.wkn = 4; }
   const mode = S.calMode || 'months', g = F('calendar', 'group', 'none'), list = engFilter('calendar'), gb = g === 'home' ? homeLabel : g === 'type' ? (e => e.type) : null;
   if (gb) list.sort((a, b) => gb(a).localeCompare(gb(b)));
-  const yr = n => dS(n) + ' ' + dObj(n).getUTCFullYear(), s1 = addMonths(S.start, S.win) - 1;
-  const modeSeg = `<div class="seg calseg" role="group" aria-label="Calendar view"><button data-a="calMode" data-m="months" aria-pressed="${mode === 'months'}">Months</button><button data-a="calMode" data-m="weeks" aria-pressed="${mode === 'weeks'}">Weeks</button></div>`;
-  const monthCtl = `<span class="muted nowrap gms">Months shown</span><div class="seg" role="group" aria-label="Months shown">${[3, 4, 6].map(m => `<button data-a="win" data-m="${m}" aria-pressed="${S.win === m}">${m}</button>`).join('')}</div><span class="wk-nav"><button class="btn" data-a="shift" data-m="-1" aria-label="Earlier">‹</button><button class="btn" data-a="shift" data-m="0">Today</button><button class="btn" data-a="shift" data-m="1" aria-label="Later">›</button></span>`;
+  const yr = n => dS(n) + ' ' + dObj(n).getUTCFullYear(), wk = mode === 'weeks';
+  const r0 = wk ? S.wk : S.start, r1 = wk ? S.wk + S.wkn * 7 - 1 : addMonths(S.start, S.win) - 1;
+  /* v124: Months and Weeks share one control row with the same controls in the same places, so switching moves nothing */
+  const ctl = `<div class="cal-ctl"><div class="seg calseg" role="group" aria-label="Calendar view"><button data-a="calMode" data-m="months" aria-pressed="${!wk}">Months</button><button data-a="calMode" data-m="weeks" aria-pressed="${wk}">Weeks</button></div>`
+    + `<select class="cal-range" data-calrange="1" aria-label="${wk ? 'Weeks shown' : 'Months shown'}">${wk ? [2, 4, 6, 8, 10, 12].map(k => opt(k, k + ' weeks', S.wkn)).join('') : [3, 4, 6].map(m => opt(m, m + ' months', S.win)).join('')}</select>`
+    + `<span class="wk-nav"><button class="btn" data-a="${wk ? 'wkShift' : 'shift'}" data-m="-1" aria-label="Earlier">‹</button><button class="btn" data-a="${wk ? 'wkShift' : 'shift'}" data-m="0">Today</button><button class="btn" data-a="${wk ? 'wkShift' : 'shift'}" data-m="1" aria-label="Later">›</button></span>`
+    + `<span class="cal-span muted">${yr(r0)} – ${yr(r1)}</span></div>`;
   let body;
-  if (mode === 'months') { const pg = paged('calendar', list, 8); body = `<div class="panel calm">${timeline(pg.rows, gb)}${pg.html}</div>`; }
+  if (!wk) { const pg = paged('calendar', list, 8); body = `<div class="panel calm">${timeline(pg.rows, gb)}${pg.html}</div>`; }
   else body = `<div class="panel wk-panel">${weekGrid(list)}</div>`;
-  return `<div class="head"><div><h1>Engineer calendar</h1><p>${mode === 'months' ? yr(S.start) + ' – ' + yr(s1) + ' · jobs, travel days, leave, training and bench time' : `${dS(S.wk)} ${dObj(S.wk).getUTCFullYear()} – ${dS(S.wk + S.wkn * 7 - 1)} ${dObj(S.wk + S.wkn * 7 - 1).getUTCFullYear()}`}</p></div>${can.assign() ? '<button class="btn pri" data-a="newAsg">New assignment</button>' : ''}</div>
-  <div class="panel wk-bar"><div class="ph cal"><div class="row">${srch('calendar', 'Find an engineer')}${ptabs('calendar', 'type', F('calendar', 'type', ''), [['', 'All']].concat(TYPES.map(t => [t, t])))}${fbtn('calendar', ['home'])}</div><div class="row">${modeSeg}${mode === 'months' ? monthCtl : weekCtl()}</div></div>
+  return `<div class="head"><div><h1>Engineer calendar</h1><p>Jobs, travel days, leave, training and bench time for every engineer.</p></div>${can.assign() ? '<button class="btn pri" data-a="newAsg">New assignment</button>' : ''}</div>
+  <div class="panel wk-bar calbar"><div class="ph cal"><div class="row">${srch('calendar', 'Find an engineer')}${ptabs('calendar', 'type', F('calendar', 'type', ''), [['', 'All']].concat(TYPES.map(t => [t, t])))}${fbtn('calendar', ['home'])}</div></div>${ctl}
   ${fpanel('calendar', fsel('calendar', 'home', 'Home', homeOpts(F('calendar', 'home', ''))) + fsel('calendar', 'group', 'Group rows by', opt('none', 'No grouping', g) + opt('home', 'Home hub or ESS team', g) + opt('type', 'Engineer type', g)))}</div>
   ${body}`;
 };
+
 
 /* ---------- leave, training and bench time ---------- */
 const AWAY = [['Leave', 'Leave'], ['Training', 'Training'], ['Bench', 'Bench time (in the office, free to assign)']];
@@ -4662,7 +4727,7 @@ const hwSeen = () => { try { return JSON.parse(localStorage.getItem(HW_KEY) || '
 const hwMark = () => { const s = hwSeen(); if (!s.includes(ME())) s.push(ME()); try { localStorage.setItem(HW_KEY, JSON.stringify(s)); } catch (e) { } };
 function welcomeStrip() {
   if (S.view === 'help' || hwSeen().includes(ME())) return '';
-  return `<div class="hw-wel" role="region" aria-label="Welcome"><span class="hw-wi">${ico('help')}</span><div class="hw-wt"><b>Welcome to Cadence</b><span>You are signed in as ${esc(ROLES[ME()])}. ${HW[ME()].line} One short page explains how it all fits together.</span></div><div class="hw-wb"><button class="btn pri" data-a="hwOpen">Show me how it works</button><button class="btn" data-a="hwSkip">Skip</button></div></div>`;
+  return `<div class="hw-wel" role="region" aria-label="Welcome"><span class="hw-wi">${ico('help')}</span><div class="hw-wt"><b>Welcome to Cadence</b><span>You are signed in as ${esc(ROLES[ME()])}. ${HW[ME()].line} One short page explains how it all fits together.</span></div><div class="hw-wb"><button class="btn" data-a="hwOpen">Show me how it works</button><button class="btn" data-a="hwSkip">Skip</button></div></div>`;
 }
 A.hwOpen = () => { hwMark(); S.modal = null; S.view = 'help'; try { history.replaceState(null, '', '#help'); } catch (e) { } render(); window.scrollTo(0, 0); };
 A.hwSkip = () => { hwMark(); render(); };
@@ -4675,6 +4740,7 @@ document.addEventListener('change', ev => {
   const el = ev.target;
   if (el.dataset.login) { S.login[el.dataset.login] = el.value; }
   else if (el.dataset.wkn) { S.wkn = +el.value; render(); }
+  else if (el.dataset.calrange) { if ((S.calMode || 'months') === 'weeks') S.wkn = +el.value; else S.win = +el.value; render(); }
   else if (el.dataset.m && S.modal && el.tagName !== 'TEXTAREA' && el.type !== 'text') setM(el);
   else if (el.dataset.gap) { const h = hub(el.dataset.gap); h.minGap = Math.max(0, +el.value || 0); log('Rule changed', `${h.name}: minimum gap set to ${h.minGap} day(s)`, ''); commit(`${h.name}: gap rule is now ${h.minGap} day(s). Clash check re-run.`); }
   else if (el.dataset.visa && S.modal) { visaField(el); }
